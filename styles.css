@@ -1,0 +1,82 @@
+@import "tailwindcss";
+/* Design tokens mapped to CSS variables for global theming */
+:root {
+  /* Brand colors (dark mode default) */
+  --color-primary: #1E40AF; /* deep indigo for CTAs */
+  --color-primary-light: #3B82F6; /* lighter indigo/blue for hovers */
+  --color-secondary: #0F766E; /* teal for secondary actions */
+  --color-secondary-light: #2DD4BF; /* lighter teal */
+  --color-accent: #5B21B6; /* purple for highlights/badges */
+  --color-accent-light: #A78BFA; /* lighter purple */
+
+  /* Neutrals */
+  --color-background: #0B1220; /* page background in dark mode */
+  --color-surface: #111827; /* surfaces/cards in dark mode */
+  --color-text: #F8FAFC; /* high-contrast text */
+  --color-border: #374151; /* borders/dividers */
+  --color-ring: #1F2937; /* focus ring/base outlines */
+
+  /* Shadows */
+  --shadow-color: 30, 64, 175; /* RGB of primary base */
+
+  /* Gradients (generate from assigned brand colors) */
+  --gradient-primary-accent: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  --gradient-primary-secondary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+/* Light theme overrides */
+:root[data-theme='light'] {
+  --color-background: #F8FAFC; /* light neutral background */
+  --color-surface: #FFFFFF; /* white surfaces */
+  --color-text: #111827; /* dark gray text */
+  --color-border: #D1D5DB; /* light borders */
+  --color-ring: #D1D5DB; /* light focus ring */
+}
+
+/* Global element resets and base styles */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+  border-radius: 4px;
+}
+
+/* Utility helpers that may be reused */
+.shadow-primary {
+  box-shadow: 0 10px 20px rgba(var(--shadow-color), 0.25);
+}
+
+.glass-surface {
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/***** Component tokens *****/
+/**** Inputs ****/
+.input-focus-primary:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
